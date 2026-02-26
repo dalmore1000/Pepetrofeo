@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuenta Atrás Especial</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #121212;
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        #contenedor-imagen {
+            position: relative;
+            width: 85%; 
+            max-width: 1100px; 
+            margin-bottom: 10px;
+        }
+
+        #imagen-target {
+            width: 50%;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: 0 0 30px rgba(255,255,255,0.1);
+            transition: opacity 1s linear;
+        }
+
+        #contador {
+            font-size: 6rem; 
+            font-weight: 900;
+            margin: 10px 0;
+            text-shadow: 4px 4px 10px rgba(0,0,0,0.8);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .etiqueta {
+            /* FRASE MÁS GRANDE */
+            font-size: 2.8rem; /* Aumentado considerablemente */
+            font-weight: 600;
+            color: #ffffff; /* Un blanco más puro para que resalte */
+            margin-top: 25px;
+            max-width: 90%;
+            line-height: 1.2;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
+        }
+
+        /* Ajuste para que se vea bien en móviles */
+        @media (max-width: 768px) {
+            #contador { font-size: 3rem; }
+            .etiqueta { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="contenedor-imagen">
+        <img id="imagen-target" src="Pepetrofeo.jpg" alt="Foto evento">
+    </div>
+
+    <div id="contador">00:00:00:00</div>
+    <div class="etiqueta">No es un adiós... Es un hasta pronto. <br>Nos vemos en el pabellón.</div>
+
+    <script>
+        const fechaObjetivo = new Date(2026, 1, 27, 19, 30, 0).getTime();
+        
+        // El desvanecimiento se calcula desde el momento de carga
+        const inicioApp = new Date().getTime();
+        const tiempoTotal = fechaObjetivo - inicioApp;
+
+        const timer = setInterval(function() {
+            const ahora = new Date().getTime();
+            const distancia = fechaObjetivo - ahora;
+
+            const dias = Math.floor(distancia / (1000 * 60 * 60 * 24));
+            const horas = Math.floor((distancia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutos = Math.floor((distancia % (1000 * 60 * 60)) / (1000 * 60));
+            const segundos = Math.floor((distancia % (1000 * 60)) / 1000);
+
+            const d = dias.toString().padStart(2, '0');
+            const h = horas.toString().padStart(2, '0');
+            const m = minutos.toString().padStart(2, '0');
+            const s = segundos.toString().padStart(2, '0');
+
+            document.getElementById("contador").innerHTML = `${d}d ${h}h ${m}m ${s}s`;
+
+            let opacidad = distancia / tiempoTotal;
+            if (opacidad < 0) opacidad = 0;
+            if (opacidad > 1) opacidad = 1;
+            document.getElementById("imagen-target").style.opacity = opacidad;
+
+            if (distancia < 0) {
+                clearInterval(timer);
+                document.getElementById("contador").innerHTML = "¡HA LLEGADO EL MOMENTO!";
+                document.getElementById("imagen-target").style.display = "none";
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
